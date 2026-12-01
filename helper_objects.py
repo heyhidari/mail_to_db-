@@ -61,7 +61,7 @@ class Escuela:
 
     # Busca datos existentes en la BD para no repetir y para poder vincular a través de _id's
     def data_integrity_and_validation(self, db: object):
-        # Variables para determinar si las siglas, escuela y carrera son nuevos
+        # Variables de retorno para determinar si las siglas, escuela y carrera son nuevos
         new_escuela = False
         new_carrera = False
 
@@ -79,22 +79,22 @@ class Escuela:
                 new_escuela = True                                                      
 
             # Verifica el nombre de la carrera
-            self._edit_carrera_nombre = input(f'La carrera es: {self._carrera}, ¿estás de acuerdo? (y/n)')       
+            self._edit_carrera_nombre = input(f'La carrera es: {self._carrera}, ¿estás de acuerdo? (y/n) ')       
             if not self._edit_carrera_nombre == "y": self._carrera = input("Ingresa el nombre de la carrera que corresponda\n") 
             ans = "n"   
             while ans != "y":
-                ans = input(f'La carrera elegida es: {self._carrera}, ¿estás de acuerdo? (y/n)')
+                ans = input(f'La carrera elegida es: {self._carrera}, ¿estás de acuerdo? (y/n) ')
                 if ans == "n": self._carrera = input("Ingresa el nombre de la carrera que corresponda\n")
 
             # Comprueba que la carrera no exista
             if db.carreras.find_one({"nombre": {"$regex": self._carrera, "$options": "i"}}) is None:
                 new_carrera = True
 
-            self._edit_carrera_grado = input(f'El grado es: {self._grado}, ¿estás de acuerdo? (y/n)')            
+            self._edit_carrera_grado = input(f'El grado es: {self._grado}, ¿estás de acuerdo? (y/n) ')            
             if not self._edit_carrera_grado == "y": self._grado = input("Ingresa el grado de la carrera que corresponda\n")
             ans = "n"
             while ans != "y":
-                ans = input(f'El grado elegido es: {self._grado}, ¿estás de acuerdo? (y/n)')
+                ans = input(f'El grado elegido es: {self._grado}, ¿estás de acuerdo? (y/n) ')
                 if ans != "y": self._grado = input("Ingresa el grado de la carrera que corresponda\n")
             
             try:

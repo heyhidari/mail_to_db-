@@ -77,9 +77,21 @@ def main():
 
     # Check for empty values in the sender, (TBD correct and continue)
     sender.is_sender_empty()
-    print("\n=> \nexpedientes_db\n      testing helper_functions")
-        # Validate sender data with the database
-    sender.data_integrity_and_validation(crud_ops.db)
+    
+    # Validate sender data with the database
+    new_sender = sender.data_integrity_and_validation(crud_ops.db)
+    
+    print("\n=> \nexpedientes_db\n      now developing")
+    # If sender is new, add to DB, if not skip to avoid duplication but add this package deployment
+    if new_sender[0] == True: print("Call insert one on this new school")
+    else: print("This school is already registered, skip registration but add the envío")
+
+    if new_sender[1] == True: print("Call insert one on this new carrera")
+    else: print("This carrera is already registered, skip registrarion but add the envío")
+
+    print("Add the envio")
+
+    print(" <= \nEND now developing\n")
                 
     # Check for alumni data, header in table determines some specialties
     alumni_header = []
@@ -130,7 +142,7 @@ def main():
     """
 
     
-    print(" <= \nEND testing helper_functions\n")
+    
 
     # Close file
     print("Closing file")
