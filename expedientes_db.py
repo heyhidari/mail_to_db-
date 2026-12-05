@@ -81,17 +81,17 @@ def main():
     # Validate sender data with the database
     new_sender = sender.data_integrity_and_validation(crud_ops.db)
     
-    print("\n=> \nexpedientes_db\n      now developing")
+    print("\n=> \nexpedientes_db\n     expedientes_db.py now developing")
     # If sender is new, add to DB, if not skip to avoid duplication but add this package deployment
     if new_sender[0] == True: print("Call insert one on this new school")
-    else: print("This school is already registered, skip registration but add the envío")
+    else: print("This school is already registered, skip registration of new school")
 
     if new_sender[1] == True: print("Call insert one on this new carrera")
-    else: print("This carrera is already registered, skip registrarion but add the envío")
+    else: print("This carrera is already registered, skip registration of new carrera")
 
     print("Add the envio")
 
-    print(" <= \nEND now developing\n")
+    print(" <= \nEND expedientes_db.py now developing\n")
                 
     # Check for alumni data, header in table determines some specialties
     alumni_header = []

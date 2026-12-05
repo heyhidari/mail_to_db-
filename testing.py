@@ -1,5 +1,7 @@
 from unittest import mock
 from helper_objects import Escuela
+from db.db_connection import db, myClient
+
 
 class Test_Escuela_methods:
     def test_Escuela_is_empty(self):
@@ -19,3 +21,26 @@ class Test_Escuela_methods:
             result = esc._Escuela__mod_sender("_siglas")
             assert result == "Se modificó _siglas con el valor: FCA"
             assert esc._siglas == "FCA"
+
+class Test_Escuela_data_integrity:
+    # Mocking a MongoDB connection, database and. collection for testing
+    @mock.patch(myClient)
+    def test_Escuela_exists(mock_client):
+
+        # Mock Database and Collection
+        mock_db = mock.MagicMock()
+        mock_collection = mock.MagicMock()
+
+        # Mock the client
+        mock_client.return_value.__getitem__.return_value = mock_db
+        mock_db.__getitem__.return_value = mock_collection
+
+        # Mock the find a Escuela and get nothing back result
+        esc = Escuela()
+
+        # Call the function to test TBD
+        result = function_to_be_tested("FCA")
+
+        # Assertions
+        assert result == None
+        mock_collection.find_one.assert_called_once_with({"siglas": "FCA"})
