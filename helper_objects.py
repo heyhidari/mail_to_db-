@@ -80,23 +80,27 @@ class Escuela:
 
             # Verifica el nombre de la carrera
             self._edit_carrera_nombre = input(f'La carrera es: {self._carrera}, ¿estás de acuerdo? (y/n) ')       
-            if not self._edit_carrera_nombre == "y": self._carrera = input("Ingresa el nombre de la carrera que corresponda\n") 
-            ans = "n"   
-            while ans != "y":
-                ans = input(f'La carrera elegida es: {self._carrera}, ¿estás de acuerdo? (y/n) ')
-                if ans == "n": self._carrera = input("Ingresa el nombre de la carrera que corresponda\n")
+            if not self._edit_carrera_nombre == "y": 
+                self._carrera = input("Ingresa el nombre de la carrera que corresponda\n") 
+                ans = "n"   
+                while ans != "y":
+                    ans = input(f'La carrera elegida es: {self._carrera}, ¿estás de acuerdo? (y/n) ')
+                    if ans == "n": self._carrera = input("Ingresa el nombre de la carrera que corresponda\n")
 
             # Comprueba que la carrera no exista
             if db.carreras.find_one({"nombre": {"$regex": self._carrera, "$options": "i"}}) is None:
                 new_carrera = True
 
+            # Verifica el grado académico
             self._edit_carrera_grado = input(f'El grado es: {self._grado}, ¿estás de acuerdo? (y/n) ')            
-            if not self._edit_carrera_grado == "y": self._grado = input("Ingresa el grado de la carrera que corresponda\n")
-            ans = "n"
-            while ans != "y":
-                ans = input(f'El grado elegido es: {self._grado}, ¿estás de acuerdo? (y/n) ')
-                if ans != "y": self._grado = input("Ingresa el grado de la carrera que corresponda\n")
-            
+            if not self._edit_carrera_grado == "y": 
+                self._grado = input("Ingresa el grado de la carrera que corresponda\n")
+                ans = "n"
+                while ans != "y":
+                    ans = input(f'El grado elegido es: {self._grado}, ¿estás de acuerdo? (y/n) ')
+                    if ans != "y": self._grado = input("Ingresa el grado de la carrera que corresponda\n")
+
+            # Ingresa el número de mesa
             try:
                 self._edit_carrera_mesaSG = int(input(f'Ingresa el número de la mesa:\n'))                           
             except Exception as e: print("La mesa debe ser un entero entre 3 y 13", e)
@@ -104,6 +108,7 @@ class Escuela:
                 self._edit_carrera_mesaSG = db.mesas.find_one({"numero": self._edit_carrera_mesaSG}, {"nombre":0, "numero":0}).get("_id")
 
             return [new_escuela, new_carrera]
+
 
 class Alumno:
     def __init__(self, CURP:str, primer_ap:str, segundo_ap:str, nombre: str, modalidad:str = "", especialidad:str = ""):
