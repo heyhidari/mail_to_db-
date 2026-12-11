@@ -105,7 +105,14 @@ class Escuela:
                 self._edit_carrera_mesaSG = int(input(f'Ingresa el número de la mesa:\n'))                           
             except Exception as e: print("La mesa debe ser un entero entre 3 y 13", e)
             else:
-                self._edit_carrera_mesaSG = db.mesas.find_one({"numero": self._edit_carrera_mesaSG}, {"nombre":0, "numero":0}).get("_id")
+                if self._edit_carrera_mesaSG in range(3, 14): 
+                    self._edit_carrera_mesaSG = db.mesas.find_one({"numero": self._edit_carrera_mesaSG}, {"nombre":0, "numero":0}).get("_id")
+                    # Si no encuentra la mesa a pesar de estar en el rango, asigna la mesa
+                    if self._edit_carrera_mesaSG is None:
+                        # Dar de alta una mesa
+                        CALL TO INSERT_ONE
+                else: 
+                    print("Hay un error en la asignación del número de mesa, verifica el input")
 
             return [new_escuela, new_carrera]
 

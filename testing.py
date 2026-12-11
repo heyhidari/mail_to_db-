@@ -82,4 +82,4 @@ class Test_Escuela_data_integrity:
         # Assertions: New Siglas but no Facultad, nombre de Facultad, _id de la mesa
         assert result == [False, True]
         assert self.esc._edit_escuela_nombre == "FACULTAD DE CONTADURIA Y ADMINISTRACION"
-        assert self.esc._edit_carrera_mesaSG == "mesa10"
+        assert self.esc._edit_carrera_mesaSG == "mesa10" 
