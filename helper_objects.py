@@ -5,7 +5,7 @@ ESCUELA: Es el contenedor de los datos de la escuela o facultad que envía el ar
 ALUMNO: Es cada uno de los elementos que son encontrados en el archivo enviado por la escuela o facultad.
 '''
 import re
-
+import db.crud_operations as crud
 
 class Escuela:
     def __init__(self, siglas: str, grado: str, carrera: str, fecha_envio: str, num_exp: int, responsable: str):
@@ -110,7 +110,7 @@ class Escuela:
                     # Si no encuentra la mesa a pesar de estar en el rango, asigna la mesa
                     if self._edit_carrera_mesaSG is None:
                         # Dar de alta una mesa
-                        CALL TO INSERT_ONE
+                        crud.mesa_insert_one(input("Nombre de la persona responsable de mesa: "), self._edit_carrera_mesaSG)
                 else: 
                     print("Hay un error en la asignación del número de mesa, verifica el input")
 

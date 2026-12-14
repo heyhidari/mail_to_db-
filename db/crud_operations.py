@@ -61,7 +61,6 @@ Envíos{
     
 ====
 """
-import pymongo
 from db.db_connection import db, myClient
 
 # This function inserts one student record, needs an alumno and Escuela
@@ -86,7 +85,11 @@ def carrera_insert_one():
 
 
 # This function inserts a new mesa
-def mesa_insert_one():
+def mesa_insert_one(nombre: str, numero: int):
     print("Inserting a new mesa")
-
+    try:
+        db.carrera.insert_one({"nombre": nombre, "numero": numero})
+    except Exception as e: print(e)
+    else: 
+        print(f"Nueva mesa dada de alta: Responsable {nombre}, número {numero}")
 
