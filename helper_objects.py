@@ -62,8 +62,8 @@ class Escuela:
     # Busca datos existentes en la BD para no repetir y para poder vincular a través de _id's
     def data_integrity_and_validation(self, db: object):
         # Variables de retorno para determinar si las siglas, escuela y carrera son nuevos
-        new_escuela = False
         new_siglas = False
+        new_escuela = False
         new_carrera = False
 
         print(f'Entering data_integrity_and_validation:')
@@ -79,44 +79,44 @@ class Escuela:
             if db.escuelas.find_one({"nombre": {"$regex": self._edit_escuela_nombre, "$options": "i"}}) is None:                       
                 self._edit_escuela_siglas = self._siglas       
                 new_escuela = True                                                      
+        
+        # Verifica el nombre de la carrera
+        self._edit_carrera_nombre = input(f'La carrera es: {self._carrera}, ¿estás de acuerdo? (y/n) ')       
+        if not self._edit_carrera_nombre == "y": 
+            self._carrera = input("Ingresa el nombre de la carrera que corresponda\n") 
+            ans = "n"   
+            while ans != "y":
+                ans = input(f'La carrera elegida es: {self._carrera}, ¿estás de acuerdo? (y/n) ')
+                if ans == "n": self._carrera = input("Ingresa el nombre de la carrera que corresponda\n")
 
-            # Verifica el nombre de la carrera
-            self._edit_carrera_nombre = input(f'La carrera es: {self._carrera}, ¿estás de acuerdo? (y/n) ')       
-            if not self._edit_carrera_nombre == "y": 
-                self._carrera = input("Ingresa el nombre de la carrera que corresponda\n") 
-                ans = "n"   
-                while ans != "y":
-                    ans = input(f'La carrera elegida es: {self._carrera}, ¿estás de acuerdo? (y/n) ')
-                    if ans == "n": self._carrera = input("Ingresa el nombre de la carrera que corresponda\n")
+        # Comprueba que la carrera no exista
+        if db.carreras.find_one({"nombre": {"$regex": self._carrera, "$options": "i"}}) is None:
+            new_carrera = True
 
-            # Comprueba que la carrera no exista
-            if db.carreras.find_one({"nombre": {"$regex": self._carrera, "$options": "i"}}) is None:
-                new_carrera = True
+        # Verifica el grado académico
+        self._edit_carrera_grado = input(f'El grado es: {self._grado}, ¿estás de acuerdo? (y/n) ')            
+        if not self._edit_carrera_grado == "y": 
+            self._grado = input("Ingresa el grado de la carrera que corresponda\n")
+            ans = "n"
+            while ans != "y":
+                ans = input(f'El grado elegido es: {self._grado}, ¿estás de acuerdo? (y/n) ')
+                if ans != "y": self._grado = input("Ingresa el grado de la carrera que corresponda\n")
 
-            # Verifica el grado académico
-            self._edit_carrera_grado = input(f'El grado es: {self._grado}, ¿estás de acuerdo? (y/n) ')            
-            if not self._edit_carrera_grado == "y": 
-                self._grado = input("Ingresa el grado de la carrera que corresponda\n")
-                ans = "n"
-                while ans != "y":
-                    ans = input(f'El grado elegido es: {self._grado}, ¿estás de acuerdo? (y/n) ')
-                    if ans != "y": self._grado = input("Ingresa el grado de la carrera que corresponda\n")
+        # Ingresa el número de mesa
+        try:
+            self._edit_carrera_mesaSG = int(input(f'Ingresa el número de la mesa:\n'))                           
+        except Exception as e: print("La mesa debe ser un entero entre 3 y 13", e)
+        else:
+            if self._edit_carrera_mesaSG in range(3, 14): 
+                self._edit_carrera_mesaSG = db.mesas.find_one({"numero": self._edit_carrera_mesaSG}, {"nombre":0, "numero":0}).get("_id")
+                # Si no encuentra la mesa a pesar de estar en el rango, asigna la mesa
+                if self._edit_carrera_mesaSG is None:
+                    # Dar de alta una mesa
+                    crud.mesa_insert_one(input("Nombre de la persona responsable de mesa: "), self._edit_carrera_mesaSG)
+            else: 
+                print("Hay un error en la asignación del número de mesa, verifica el input")
 
-            # Ingresa el número de mesa
-            try:
-                self._edit_carrera_mesaSG = int(input(f'Ingresa el número de la mesa:\n'))                           
-            except Exception as e: print("La mesa debe ser un entero entre 3 y 13", e)
-            else:
-                if self._edit_carrera_mesaSG in range(3, 14): 
-                    self._edit_carrera_mesaSG = db.mesas.find_one({"numero": self._edit_carrera_mesaSG}, {"nombre":0, "numero":0}).get("_id")
-                    # Si no encuentra la mesa a pesar de estar en el rango, asigna la mesa
-                    if self._edit_carrera_mesaSG is None:
-                        # Dar de alta una mesa
-                        crud.mesa_insert_one(input("Nombre de la persona responsable de mesa: "), self._edit_carrera_mesaSG)
-                else: 
-                    print("Hay un error en la asignación del número de mesa, verifica el input")
-
-            return [new_escuela, new_siglas, new_carrera]
+        return [new_escuela, new_siglas, new_carrera]
 
 
 class Alumno:
