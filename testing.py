@@ -51,7 +51,7 @@ class Test_Escuela_data_integrity:
             result = self.esc.data_integrity_and_validation(self.mock_db)
 
         # Assertions: New Siglas and Facultad, nombre de Facultad, _id de la mesa
-        assert result == [True, True]
+        assert result == [True, True, True]
         assert self.esc._edit_escuela_nombre == "FACULTAD DE CONTADURIA Y ADMINISTRACION"
         assert self.esc._edit_carrera_mesaSG == "mesa10"
 
@@ -80,6 +80,6 @@ class Test_Escuela_data_integrity:
             result = self.esc.data_integrity_and_validation(self.mock_db)
 
         # Assertions: New Siglas but no Facultad, nombre de Facultad, _id de la mesa
-        assert result == [False, True]
+        assert result == [True, False, True]
         assert self.esc._edit_escuela_nombre == "FACULTAD DE CONTADURIA Y ADMINISTRACION"
         assert self.esc._edit_carrera_mesaSG == "mesa10" 

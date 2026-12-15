@@ -75,8 +75,13 @@ def student_insert_many():
 
 
 # This funtion inserts a new school to the DB
-def escuela_insert_one():
+def escuela_insert_one(nombre: str, siglas: str):
     print("Inserting one school")
+    try:
+        db.escuela.insert_one({"nombre": nombre, "siglas": siglas})
+    except Exception as e: print(e)
+    else:
+        print(f"Nueva escuela agregada: Nombre: {nombre}, siglas: {siglas}")
 
 
 # This function inserts a new carrera

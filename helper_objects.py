@@ -63,12 +63,14 @@ class Escuela:
     def data_integrity_and_validation(self, db: object):
         # Variables de retorno para determinar si las siglas, escuela y carrera son nuevos
         new_escuela = False
+        new_siglas = False
         new_carrera = False
 
         print(f'Entering data_integrity_and_validation:')
         # Busca las siglas en las escuelas
         if db.escuelas.find_one({"siglas": {"$regex": self._siglas, "$options": "i"}}) is None:
             print(f'No hay coincidencias de escuela para "{self._siglas}"')
+            new_siglas = True
 
             # Si no se encuentran las siglas, ingresa los datos de la escuela y la carrera en cuestión
             self._edit_escuela_nombre = input("Ingresa el nombre de la escuela:\n")       
@@ -114,7 +116,7 @@ class Escuela:
                 else: 
                     print("Hay un error en la asignación del número de mesa, verifica el input")
 
-            return [new_escuela, new_carrera]
+            return [new_escuela, new_siglas, new_carrera]
 
 
 class Alumno:
